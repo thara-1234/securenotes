@@ -38,8 +38,35 @@ MySQL
 
 Hibernate
 
+# Lombok & Build Configuration
+
+This project uses **Lombok** to reduce boilerplate code such as getters, setters, and constructors.
+
+To ensure Lombok works correctly with **Spring Boot 4** and **Java 21**, the Maven build configuration
+was updated to explicitly enable annotation processing and define the Lombok version.
+
+### Important for Developers
+If you are using **IntelliJ IDEA**:
+
+1. Install the **Lombok Plugin**
+2. Enable **Annotation Processing**
+    - `Settings → Build, Execution, Deployment → Compiler → Annotation Processors`
+3. Reload the Maven project and restart the IDE
+
+If these steps are not followed, Lombok annotations (e.g. `@Data`, `@Getter`, `@Setter`) may not be
+recognized by the IDE even though the project builds successfully.
+
 # Purpose
 
 This project demonstrates how CRUD operations work in a secure application and serves as a 
 foundation for learning authentication and backend security concepts.
 
+# Security Configuration
+
+This application uses **Spring Security** with **HTTP Basic Authentication**.
+
+### CSRF Configuration
+CSRF protection is disabled in this project:
+
+```java
+http.csrf(AbstractHttpConfigurer::disable);
